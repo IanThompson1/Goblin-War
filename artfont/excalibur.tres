@@ -1,0 +1,6 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://7ybc8nru43to"]
+
+[ext_resource type="FontFile" uid="uid://dolsa2vyqxxox" path="res://artfont/old-excalibur.regular.ttf" id="1_0yr5i"]
+
+[resource]
+base_font = ExtResource("1_0yr5i")

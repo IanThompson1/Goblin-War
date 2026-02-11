@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dl06y520srwmn"]
+
+[ext_resource type="Script" uid="uid://bv04k7j3xfptm" path="res://Goblins/wind.gd" id="1_wkft1"]
+[ext_resource type="Texture2D" uid="uid://c2fq8jrcwvby0" path="res://art/wind.png" id="2_wkft1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wkft1"]
+radius = 6.0
+
+[node name="Wind" type="RigidBody2D" groups=["bullet"]]
+collision_layer = 0
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_wkft1")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-0.0500041, 0.157499)
+scale = Vector2(0.242857, 0.26551)
+texture = ExtResource("2_wkft1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_wkft1")
+
+[node name="Kill" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Kill" to="." method="_on_kill_timeout"]

@@ -1,0 +1,1539 @@
+[gd_scene load_steps=22 format=3 uid="uid://dxj48xvqbew7l"]
+
+[ext_resource type="Script" uid="uid://bnphkand37uo0" path="res://Levels/tutorial.gd" id="1_tb2su"]
+[ext_resource type="Texture2D" uid="uid://d1etqinx7pwnu" path="res://art/levels/level1.png" id="2_20nb6"]
+[ext_resource type="Texture2D" uid="uid://bcrfi2riuk057" path="res://art/TutorialBackground.png" id="3_8c57w"]
+[ext_resource type="Texture2D" uid="uid://blb0s57y8mt23" path="res://art/night.png" id="3_tb2su"]
+[ext_resource type="Texture2D" uid="uid://sj0g8xf0lstt" path="res://art/money_progress_empty.png" id="4_b3owm"]
+[ext_resource type="Texture2D" uid="uid://c5s05x6yuhxh8" path="res://art/money_progress_full.png" id="5_kopkk"]
+[ext_resource type="Texture2D" uid="uid://2ro38mkrv50i" path="res://art/tower_upgrade.png" id="6_li5ak"]
+[ext_resource type="Texture2D" uid="uid://blulgdi50gsbv" path="res://art/game_time_bar_empty.png" id="7_3g88w"]
+[ext_resource type="Texture2D" uid="uid://n74ai24ryoxl" path="res://art/game_time_bar_progress.png" id="8_tp2hv"]
+[ext_resource type="Texture2D" uid="uid://dkbpxmbds5l25" path="res://art/money_back.png" id="9_b3owm"]
+[ext_resource type="Texture2D" uid="uid://w1xa4kch7nhk" path="res://art/income_button_timer_progress.png" id="9_hfk7b"]
+[ext_resource type="Texture2D" uid="uid://cett8wpayi8cb" path="res://art/Gobins/goblin-basic-walk1.png" id="10_rkefr"]
+[ext_resource type="Texture2D" uid="uid://c732dhv02vki4" path="res://art/button_timer_progress.png" id="11_mx0qs"]
+[ext_resource type="Texture2D" uid="uid://ckgjubqg3cou0" path="res://art/speed.png" id="12_crlmi"]
+[ext_resource type="Texture2D" uid="uid://5mmruhfdro2j" path="res://art/health.png" id="13_3cn6y"]
+[ext_resource type="Texture2D" uid="uid://dkpv8xht8n34k" path="res://art/damage.png" id="14_vrum2"]
+[ext_resource type="PackedScene" uid="uid://74ofb1itxoii" path="res://Towers/tower_basic.tscn" id="15_krv58"]
+[ext_resource type="PackedScene" uid="uid://dwhup1hw4625c" path="res://Towers/tower_wall.tscn" id="16_uqh1m"]
+[ext_resource type="PackedScene" uid="uid://buajn1ymwv8m3" path="res://Towers/tower_castle.tscn" id="17_6ruq2"]
+[ext_resource type="Texture2D" uid="uid://bxo3ypppyv2p4" path="res://art/TutorialBack.png" id="19_8c57w"]
+
+[sub_resource type="Curve2D" id="Curve2D_5rr72"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -677.792, -20.8265, 0, 0, 0, 0, -56.1926, -20.8265, 0, 0, 0, 0, -56.1926, -182.48, 0, 0, 0, 0, 409.261, -180.496, 0, 0, 0, 0, 413.24, 202.315)
+}
+point_count = 5
+
+[node name="Tutorial" type="Node2D"]
+script = ExtResource("1_tb2su")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(639.5, 359)
+scale = Vector2(1.00547, 1.00833)
+texture = ExtResource("2_20nb6")
+
+[node name="Night" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(639.5, 359)
+scale = Vector2(1.00547, 1.00833)
+texture = ExtResource("3_tb2su")
+
+[node name="MoneyProgressBar" type="TextureProgressBar" parent="."]
+visible = false
+offset_left = 1162.0
+offset_top = 8.0
+offset_right = 1289.0
+offset_bottom = 588.0
+step = 0.1
+value = 90.0
+fill_mode = 3
+texture_under = ExtResource("4_b3owm")
+texture_progress = ExtResource("5_kopkk")
+
+[node name="UpgradeSymbol1" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 500)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol2" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 453)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol3" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 404)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol4" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 357)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol5" type="Sprite2D" parent="MoneyProgressBar"]
+position = Vector2(36, 308)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol6" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 261)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol7" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 212)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol8" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 165)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol9" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 115)
+texture = ExtResource("6_li5ak")
+
+[node name="UpgradeSymbol10" type="Sprite2D" parent="MoneyProgressBar"]
+visible = false
+position = Vector2(36, 68)
+texture = ExtResource("6_li5ak")
+
+[node name="GameTimeProgressBar" type="TextureProgressBar" parent="."]
+visible = false
+offset_left = -4.0
+offset_top = -5.0
+offset_right = 1276.0
+offset_bottom = 715.0
+max_value = 300.0
+texture_under = ExtResource("7_3g88w")
+texture_progress = ExtResource("8_tp2hv")
+
+[node name="Path" type="Path2D" parent="."]
+position = Vector2(639.5, 359)
+scale = Vector2(1.00547, 1.00833)
+curve = SubResource("Curve2D_5rr72")
+
+[node name="PathFollow" type="PathFollow2D" parent="Path"]
+position = Vector2(-677.792, -20.8265)
+
+[node name="Pause" type="Button" parent="."]
+visible = false
+offset_left = 1146.0
+offset_top = 5.0
+offset_right = 1270.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Pause (x)"
+
+[node name="IncomeSprite" type="Sprite2D" parent="."]
+position = Vector2(228.5, 585)
+scale = Vector2(0.948387, 0.727272)
+texture = ExtResource("9_b3owm")
+
+[node name="Income" type="Label" parent="."]
+offset_left = 130.0
+offset_top = 554.0
+offset_right = 320.0
+offset_bottom = 612.0
+theme_override_colors/font_color = Color(0.145098, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "^20(1)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IncomeTimer" type="Timer" parent="Income"]
+wait_time = 5.0
+autostart = true
+
+[node name="MoneySprite" type="Sprite2D" parent="."]
+position = Vector2(75, 585)
+scale = Vector2(0.967742, 0.727272)
+texture = ExtResource("9_b3owm")
+
+[node name="Money" type="Label" parent="."]
+offset_left = -22.0
+offset_top = 554.0
+offset_right = 168.0
+offset_bottom = 612.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "$100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(624, 369.037)
+scale = Vector2(0.603604, 0.999748)
+
+[node name="Close" type="Button" parent="PauseMenu"]
+offset_left = 43.0746
+offset_top = -132.07
+offset_right = 198.075
+offset_bottom = -66.0703
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Close (x)"
+
+[node name="Retry" type="Button" parent="PauseMenu"]
+offset_left = -67.9253
+offset_top = 59.9781
+offset_right = 28.0747
+offset_bottom = 125.978
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Retry"
+
+[node name="Next" type="Button" parent="PauseMenu"]
+offset_left = 125.91
+offset_top = 58.9779
+offset_right = 221.91
+offset_bottom = 124.978
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Next"
+
+[node name="LevelSelection" type="Button" parent="PauseMenu"]
+offset_left = -279.985
+offset_top = 58.9779
+offset_right = -169.985
+offset_bottom = 124.978
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Levels"
+
+[node name="Income1" type="Button" parent="."]
+visible = false
+offset_left = -1.0
+offset_top = 609.0
+offset_right = 151.0
+offset_bottom = 664.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(4.62055e-06, 0.625636, 0.858361, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+disabled = true
+
+[node name="MoneySprite2" type="Sprite2D" parent="Income1"]
+position = Vector2(76, 27)
+scale = Vector2(0.967742, 0.945455)
+texture = ExtResource("9_b3owm")
+
+[node name="income" type="Label" parent="Income1"]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 71.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.145098, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "+5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cost" type="Label" parent="Income1"]
+layout_mode = 0
+offset_left = 63.0
+offset_top = -3.0
+offset_right = 144.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "(50)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Income1"]
+one_shot = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Income1"]
+layout_mode = 0
+offset_right = 155.0
+offset_bottom = 55.0
+value = 30.0
+fill_mode = 5
+texture_progress = ExtResource("9_hfk7b")
+
+[node name="Income2" type="Button" parent="."]
+visible = false
+offset_left = 153.0
+offset_top = 609.0
+offset_right = 305.0
+offset_bottom = 664.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(4.62055e-06, 0.625636, 0.858361, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+disabled = true
+
+[node name="MoneySprite2" type="Sprite2D" parent="Income2"]
+position = Vector2(76, 27)
+scale = Vector2(0.967742, 0.945455)
+texture = ExtResource("9_b3owm")
+
+[node name="income" type="Label" parent="Income2"]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 71.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.145098, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "+12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cost" type="Label" parent="Income2"]
+layout_mode = 0
+offset_left = 63.0
+offset_top = -3.0
+offset_right = 144.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "(100)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Income2"]
+one_shot = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Income2"]
+layout_mode = 0
+offset_left = -2.0
+offset_right = 153.0
+offset_bottom = 55.0
+value = 20.0
+fill_mode = 5
+texture_progress = ExtResource("9_hfk7b")
+
+[node name="Income3" type="Button" parent="."]
+visible = false
+offset_left = -1.0
+offset_top = 666.0
+offset_right = 151.0
+offset_bottom = 721.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(4.62055e-06, 0.625636, 0.858361, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+disabled = true
+
+[node name="MoneySprite2" type="Sprite2D" parent="Income3"]
+position = Vector2(76, 27)
+scale = Vector2(0.967742, 0.945455)
+texture = ExtResource("9_b3owm")
+
+[node name="income" type="Label" parent="Income3"]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 71.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.145098, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "+30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cost" type="Label" parent="Income3"]
+layout_mode = 0
+offset_left = 63.0
+offset_top = -3.0
+offset_right = 144.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "(200)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Income3"]
+one_shot = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Income3"]
+layout_mode = 0
+offset_right = 155.0
+offset_bottom = 55.0
+value = 60.0
+fill_mode = 5
+texture_progress = ExtResource("9_hfk7b")
+
+[node name="Income4" type="Button" parent="."]
+visible = false
+offset_left = 154.0
+offset_top = 666.0
+offset_right = 306.0
+offset_bottom = 721.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(4.62055e-06, 0.625636, 0.858361, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+disabled = true
+
+[node name="MoneySprite2" type="Sprite2D" parent="Income4"]
+position = Vector2(76, 27)
+scale = Vector2(0.967742, 0.945455)
+texture = ExtResource("9_b3owm")
+
+[node name="income" type="Label" parent="Income4"]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 71.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.145098, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "+80"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cost" type="Label" parent="Income4"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 154.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 35
+text = "(500)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Income4"]
+one_shot = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Income4"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -1.0
+offset_right = 152.0
+offset_bottom = 54.0
+value = 50.0
+fill_mode = 5
+texture_progress = ExtResource("9_hfk7b")
+
+[node name="BasicGoblinButton" type="Button" parent="."]
+visible = false
+offset_left = 312.0
+offset_top = 569.0
+offset_right = 456.0
+offset_bottom = 714.0
+disabled = true
+
+[node name="Goblin" type="Sprite2D" parent="BasicGoblinButton"]
+position = Vector2(52, 64)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_rkefr")
+
+[node name="TimerProgressBar" type="TextureProgressBar" parent="BasicGoblinButton"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 200.0
+scale = Vector2(0.7, 0.7)
+value = 70.0
+fill_mode = 5
+texture_progress = ExtResource("11_mx0qs")
+
+[node name="Count" type="Label" parent="BasicGoblinButton"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.0
+offset_right = 38.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "X3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="BasicGoblinButton"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 142.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "(20)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="Label" parent="BasicGoblinButton"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 72.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0, 0.508417, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "3"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton/Speed"]
+position = Vector2(-9, 18)
+scale = Vector2(0.5, 0.56)
+texture = ExtResource("12_crlmi")
+
+[node name="Health" type="Label" parent="BasicGoblinButton"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 108.0
+offset_right = 109.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.0784314, 0.658824, 0.996078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "3"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton/Health"]
+position = Vector2(-11, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_3cn6y")
+
+[node name="Damage" type="Label" parent="BasicGoblinButton"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 108.0
+offset_right = 168.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.976471, 0.105882, 0.105882, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "1"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton/Damage"]
+position = Vector2(1, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_vrum2")
+
+[node name="BasicGoblinTimer" type="Timer" parent="BasicGoblinButton"]
+wait_time = 4.0
+one_shot = true
+
+[node name="BasicGoblinUpgrade" type="Button" parent="BasicGoblinButton"]
+visible = false
+layout_mode = 0
+offset_top = -60.0
+offset_right = 145.0
+offset_bottom = -5.0
+theme_override_font_sizes/font_size = 28
+text = "UPGRADE(100)"
+
+[node name="BasicGoblinButton2" type="Button" parent="."]
+visible = false
+offset_left = 474.0
+offset_top = 569.0
+offset_right = 618.0
+offset_bottom = 714.0
+
+[node name="Goblin" type="Sprite2D" parent="BasicGoblinButton2"]
+position = Vector2(52, 64)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_rkefr")
+
+[node name="Upgrade" type="Button" parent="BasicGoblinButton2"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = -11.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "UPGRADE (100)"
+
+[node name="Count" type="Label" parent="BasicGoblinButton2"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.0
+offset_right = 38.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "X3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="BasicGoblinButton2"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 142.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "(20)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="Label" parent="BasicGoblinButton2"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 72.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0, 0.508417, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "7"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton2/Speed"]
+position = Vector2(-9, 18)
+scale = Vector2(0.5, 0.56)
+texture = ExtResource("12_crlmi")
+
+[node name="Health" type="Label" parent="BasicGoblinButton2"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 108.0
+offset_right = 109.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.0784314, 0.658824, 0.996078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "1000"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton2/Health"]
+position = Vector2(-11, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_3cn6y")
+
+[node name="Damage" type="Label" parent="BasicGoblinButton2"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 108.0
+offset_right = 168.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.976471, 0.105882, 0.105882, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "10"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton2/Damage"]
+position = Vector2(1, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_vrum2")
+
+[node name="BasicGoblinButton3" type="Button" parent="."]
+visible = false
+offset_left = 636.0
+offset_top = 569.0
+offset_right = 780.0
+offset_bottom = 714.0
+
+[node name="Goblin" type="Sprite2D" parent="BasicGoblinButton3"]
+position = Vector2(52, 64)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_rkefr")
+
+[node name="Upgrade" type="Button" parent="BasicGoblinButton3"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = -11.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "UPGRADE (100)"
+
+[node name="Count" type="Label" parent="BasicGoblinButton3"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.0
+offset_right = 38.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "X3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="BasicGoblinButton3"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 142.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "(20)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="Label" parent="BasicGoblinButton3"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 72.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0, 0.508417, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "7"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton3/Speed"]
+position = Vector2(-9, 18)
+scale = Vector2(0.5, 0.56)
+texture = ExtResource("12_crlmi")
+
+[node name="Health" type="Label" parent="BasicGoblinButton3"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 108.0
+offset_right = 109.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.0784314, 0.658824, 0.996078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "1000"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton3/Health"]
+position = Vector2(-11, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_3cn6y")
+
+[node name="Damage" type="Label" parent="BasicGoblinButton3"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 108.0
+offset_right = 168.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.976471, 0.105882, 0.105882, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "10"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton3/Damage"]
+position = Vector2(1, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_vrum2")
+
+[node name="BasicGoblinButton4" type="Button" parent="."]
+visible = false
+offset_left = 800.0
+offset_top = 569.0
+offset_right = 944.0
+offset_bottom = 714.0
+
+[node name="Goblin" type="Sprite2D" parent="BasicGoblinButton4"]
+position = Vector2(52, 64)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_rkefr")
+
+[node name="Upgrade" type="Button" parent="BasicGoblinButton4"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = -11.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "UPGRADE (100)"
+
+[node name="Count" type="Label" parent="BasicGoblinButton4"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.0
+offset_right = 38.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "X3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="BasicGoblinButton4"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 142.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "(20)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="Label" parent="BasicGoblinButton4"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 72.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0, 0.508417, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "7"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton4/Speed"]
+position = Vector2(-9, 18)
+scale = Vector2(0.5, 0.56)
+texture = ExtResource("12_crlmi")
+
+[node name="Health" type="Label" parent="BasicGoblinButton4"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 108.0
+offset_right = 109.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.0784314, 0.658824, 0.996078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "1000"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton4/Health"]
+position = Vector2(-11, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_3cn6y")
+
+[node name="Damage" type="Label" parent="BasicGoblinButton4"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 108.0
+offset_right = 168.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.976471, 0.105882, 0.105882, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "10"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton4/Damage"]
+position = Vector2(1, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_vrum2")
+
+[node name="BasicGoblinButton5" type="Button" parent="."]
+visible = false
+offset_left = 965.0
+offset_top = 569.0
+offset_right = 1109.0
+offset_bottom = 714.0
+
+[node name="Goblin" type="Sprite2D" parent="BasicGoblinButton5"]
+position = Vector2(52, 64)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_rkefr")
+
+[node name="Upgrade" type="Button" parent="BasicGoblinButton5"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = -11.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "UPGRADE (100)"
+
+[node name="Count" type="Label" parent="BasicGoblinButton5"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.0
+offset_right = 38.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "X3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="BasicGoblinButton5"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 142.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "(20)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="Label" parent="BasicGoblinButton5"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 72.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0, 0.508417, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "7"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton5/Speed"]
+position = Vector2(-9, 18)
+scale = Vector2(0.5, 0.56)
+texture = ExtResource("12_crlmi")
+
+[node name="Health" type="Label" parent="BasicGoblinButton5"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 108.0
+offset_right = 109.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.0784314, 0.658824, 0.996078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "1000"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton5/Health"]
+position = Vector2(-11, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_3cn6y")
+
+[node name="Damage" type="Label" parent="BasicGoblinButton5"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 108.0
+offset_right = 168.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.976471, 0.105882, 0.105882, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "10"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton5/Damage"]
+position = Vector2(1, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_vrum2")
+
+[node name="BasicGoblinButton6" type="Button" parent="."]
+visible = false
+offset_left = 1128.0
+offset_top = 569.0
+offset_right = 1272.0
+offset_bottom = 714.0
+
+[node name="Goblin" type="Sprite2D" parent="BasicGoblinButton6"]
+position = Vector2(52, 64)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_rkefr")
+
+[node name="Upgrade" type="Button" parent="BasicGoblinButton6"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = -11.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "UPGRADE (100)"
+
+[node name="Count" type="Label" parent="BasicGoblinButton6"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.0
+offset_right = 38.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "X3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="BasicGoblinButton6"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 142.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.921569, 0.866667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "(20)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speed" type="Label" parent="BasicGoblinButton6"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 72.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0, 0.508417, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "7"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton6/Speed"]
+position = Vector2(-9, 18)
+scale = Vector2(0.5, 0.56)
+texture = ExtResource("12_crlmi")
+
+[node name="Health" type="Label" parent="BasicGoblinButton6"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 108.0
+offset_right = 109.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.0784314, 0.658824, 0.996078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "1000"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton6/Health"]
+position = Vector2(-11, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_3cn6y")
+
+[node name="Damage" type="Label" parent="BasicGoblinButton6"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 108.0
+offset_right = 168.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.976471, 0.105882, 0.105882, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "10"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicGoblinButton6/Damage"]
+position = Vector2(1, 19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_vrum2")
+
+[node name="TowerBasic1" parent="." instance=ExtResource("15_krv58")]
+position = Vector2(442, 338)
+
+[node name="TowerBasic2" parent="." instance=ExtResource("15_krv58")]
+position = Vector2(512, 176)
+
+[node name="TowerWall" parent="." instance=ExtResource("16_uqh1m")]
+position = Vector2(975, 170)
+
+[node name="TowerCastle" parent="." instance=ExtResource("17_6ruq2")]
+position = Vector2(1057, 534)
+
+[node name="GameTimer" type="Timer" parent="."]
+wait_time = 300.0
+one_shot = true
+
+[node name="UIupdate" type="Timer" parent="."]
+wait_time = 0.05
+autostart = true
+
+[node name="TutorialBackground" type="Sprite2D" parent="."]
+position = Vector2(641, 358)
+scale = Vector2(1.00547, 1.00833)
+texture = ExtResource("3_8c57w")
+
+[node name="Skip" type="Button" parent="."]
+offset_left = 1069.0
+offset_top = 5.0
+offset_right = 1273.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 40
+text = "END TUTORIAL"
+
+[node name="Tutorial1" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(533, 224)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial1"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Welcome to the goblin war, this is where you will be managing your army to defeat the Kings defences"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial1"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial2" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(532, 223)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial2"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Here is your money, this is what you use to do pretty much everything here. Costs are usually surrounded by parentheses ()
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial2"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial3" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(532, 223)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial3"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "This is your income, it is how much money you get each 5 seconds. "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial3"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial4" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(532, 224)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial4"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Sending units increases your income, you get 2% of the cost added to your income, plus .01 per level of the unit 
+(higher level units give more income)
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial4"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial5" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(531, 224)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial5"]
+offset_left = -404.318
+offset_top = -199.096
+offset_right = 407.682
+offset_bottom = 132.904
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Over time, the king's forces will also gather money, each time a threshold is reached every tower other than the king tower will upgrade by 1 level so try to destroy towers before they get too strong. "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial5"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial6" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(534, 225)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial6"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Send out your first goblin now for $20. 
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial6"]
+visible = false
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial7" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(513, 546)
+scale = Vector2(1.10581, 0.789731)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial7"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "These are towers, they will shoot you and block your path. But they will also give you a bonus of money when destroyed. Keep sending goblins till the first one is destroyed. "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial7"]
+visible = false
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial8" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(512.297, 545.525)
+scale = Vector2(1.10462, 0.784966)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial8"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Great job, however, some towers are off of the path, so most troops won’t attack them. "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial8"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial9" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(510.797, 545.025)
+scale = Vector2(1.0987, 0.78741)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial9"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "There are also wall towers, these don’t attack but have more health that regenerates slowly. "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial9"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial10" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(660, 304.949)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial10"]
+offset_left = -407.716
+offset_top = -201.214
+offset_right = 404.284
+offset_bottom = 130.786
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Each unit can be upgraded a certain number of times depending on the level. Upgrade your goblin now to increase its health and its income gain. "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial10"]
+visible = false
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial11" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(937, 473)
+scale = Vector2(0.773261, 0.582031)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial11"]
+offset_left = -366.095
+offset_top = -154.659
+offset_right = 400.905
+offset_bottom = 112.341
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "Now send one to see it destroy the wall. "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial11"]
+visible = false
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial12" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(523.797, 307.025)
+scale = Vector2(1.07504, 0.777631)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial12"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "To beat a level, all you have to do is destroy the king tower before daybreak."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial12"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial13" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(470.797, 376.025)
+scale = Vector2(0.909356, 0.704281)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial13"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "The timer up top will show you how much time you have left. 
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Next" type="Button" parent="Tutorial13"]
+offset_left = 61.0
+offset_top = 98.0
+offset_right = 265.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 40
+text = "NEXT"
+
+[node name="Tutorial14" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.603922)
+position = Vector2(633, 365)
+scale = Vector2(1.17729, 0.944014)
+texture = ExtResource("19_8c57w")
+
+[node name="TutorialText" type="Label" parent="Tutorial14"]
+offset_left = -404.318
+offset_top = -223.46
+offset_right = 407.682
+offset_bottom = 108.54
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 43
+text = "That's all for now, future levels will have more units and towers so beware and good luck!
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Skip" type="Button" parent="Tutorial14"]
+offset_left = -108.724
+offset_top = 96.4507
+offset_right = 95.2758
+offset_bottom = 184.451
+theme_override_font_sizes/font_size = 40
+text = "END TUTORIAL"
+
+[node name="MoneyTimer" type="Timer" parent="."]
+wait_time = 300.0
+one_shot = true
+
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
+[connection signal="timeout" from="Income/IncomeTimer" to="." method="_on_income_timer_timeout"]
+[connection signal="pressed" from="PauseMenu/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="PauseMenu/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="PauseMenu/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="PauseMenu/LevelSelection" to="." method="_on_level_selection_pressed"]
+[connection signal="pressed" from="Income1" to="." method="_on_income_1_pressed"]
+[connection signal="timeout" from="Income1/Timer" to="." method="_on_income1_timer_timeout"]
+[connection signal="pressed" from="Income2" to="." method="_on_income_2_pressed"]
+[connection signal="timeout" from="Income2/Timer" to="." method="_on_income2_timer_timeout"]
+[connection signal="pressed" from="Income3" to="." method="_on_income_3_pressed"]
+[connection signal="timeout" from="Income3/Timer" to="." method="_on_income3_timer_timeout"]
+[connection signal="pressed" from="Income4" to="." method="_on_income_4_pressed"]
+[connection signal="timeout" from="Income4/Timer" to="." method="_on_income4_timer_timeout"]
+[connection signal="pressed" from="BasicGoblinButton" to="." method="_on_basic_goblin_button_pressed"]
+[connection signal="timeout" from="BasicGoblinButton/BasicGoblinTimer" to="." method="_on_basic_goblin_timer_timeout"]
+[connection signal="pressed" from="BasicGoblinButton/BasicGoblinUpgrade" to="." method="_on_basic_goblin_upgrade_pressed"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="timeout" from="UIupdate" to="." method="_on_u_iupdate_timeout"]
+[connection signal="pressed" from="Skip" to="." method="tutorial15"]
+[connection signal="pressed" from="Tutorial1/Next" to="." method="tutorial2"]
+[connection signal="pressed" from="Tutorial2/Next" to="." method="tutorial3"]
+[connection signal="pressed" from="Tutorial3/Next" to="." method="tutorial4"]
+[connection signal="pressed" from="Tutorial4/Next" to="." method="tutorial5"]
+[connection signal="pressed" from="Tutorial5/Next" to="." method="tutorial6"]
+[connection signal="pressed" from="Tutorial6/Next" to="." method="tutorial7"]
+[connection signal="pressed" from="Tutorial7/Next" to="." method="tutorial8"]
+[connection signal="pressed" from="Tutorial8/Next" to="." method="tutorial9"]
+[connection signal="pressed" from="Tutorial9/Next" to="." method="tutorial10"]
+[connection signal="pressed" from="Tutorial10/Next" to="." method="tutorial11"]
+[connection signal="pressed" from="Tutorial11/Next" to="." method="tutorial12"]
+[connection signal="pressed" from="Tutorial12/Next" to="." method="tutorial13"]
+[connection signal="pressed" from="Tutorial13/Next" to="." method="tutorial14"]
+[connection signal="pressed" from="Tutorial14/Skip" to="." method="tutorial15"]

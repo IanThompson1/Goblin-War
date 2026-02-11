@@ -1,0 +1,567 @@
+[gd_scene load_steps=13 format=3 uid="uid://bn82r24q1qfkr"]
+
+[ext_resource type="Script" uid="uid://bjo70wfx8k3v2" path="res://upgrade_menu.gd" id="1_jakhq"]
+[ext_resource type="Texture2D" uid="uid://cnuogcotbmhyt" path="res://art/Background.png" id="2_skwsl"]
+[ext_resource type="Texture2D" uid="uid://10dncwx08k3t" path="res://art/pause.png" id="3_l2f4v"]
+[ext_resource type="Texture2D" uid="uid://c3gjxkie7egpg" path="res://art/Towers/tower-castle.png" id="4_h3u4o"]
+[ext_resource type="Texture2D" uid="uid://4prfnf4n50hn" path="res://art/power_freeze.png" id="5_mgvak"]
+[ext_resource type="Texture2D" uid="uid://cjbeiry2vfuip" path="res://art/power_money.png" id="6_803m7"]
+[ext_resource type="Texture2D" uid="uid://b1bn12745myi5" path="res://art/Gobins/goblin-basic-sprite.png" id="7_bswxh"]
+[ext_resource type="Texture2D" uid="uid://cu20ivg3spwym" path="res://art/Gobins/goblin-swarm-sprite.png" id="8_bswxh"]
+[ext_resource type="Texture2D" uid="uid://bgdk20f4nwq71" path="res://art/Gobins/goblin-flight-sprite.png" id="9_cvf5k"]
+[ext_resource type="Texture2D" uid="uid://dc111rxday502" path="res://art/Gobins/mini-orc-sprite.png" id="10_gludi"]
+[ext_resource type="Texture2D" uid="uid://ct60as8fmoow0" path="res://art/Gobins/mega-orc-sprite.png" id="11_tns61"]
+[ext_resource type="Texture2D" uid="uid://85nl8yh0icus" path="res://art/Gobins/goblin-archer-sprite.png" id="12_rc40j"]
+
+[node name="UpgradeMenu" type="Node2D"]
+script = ExtResource("1_jakhq")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(1.00625, 1.01111)
+texture = ExtResource("2_skwsl")
+
+[node name="UpgradeBack" type="Sprite2D" parent="."]
+position = Vector2(1138.75, 370)
+scale = Vector2(0.586726, 1)
+texture = ExtResource("3_l2f4v")
+
+[node name="UpgradeText" type="Label" parent="."]
+offset_left = 1043.0
+offset_top = 162.0
+offset_right = 1245.0
+offset_bottom = 618.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Spend level stars on upgrades to make your army permanently more powerful *must have previous levels unlocked to buy"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="."]
+process_mode = 3
+offset_left = 1082.0
+offset_top = 6.0
+offset_right = 1274.0
+offset_bottom = 71.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "close(x)"
+
+[node name="Reset" type="Button" parent="."]
+process_mode = 3
+offset_left = 1053.0
+offset_top = 640.0
+offset_right = 1245.0
+offset_bottom = 705.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "RESET ALL"
+
+[node name="Money" type="Label" parent="."]
+offset_left = 849.0
+offset_top = 23.0
+offset_right = 1045.0
+offset_bottom = 81.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+text = "30/30 stars"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+offset_left = 331.0
+offset_top = 5.0
+offset_right = 786.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "UPGRADES"
+
+[node name="MoneyUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(-13.9999, 157)
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="MoneyUpgrades"]
+position = Vector2(160, 41.25)
+texture = ExtResource("6_803m7")
+
+[node name="Money1" type="Button" parent="MoneyUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Money2" type="Button" parent="MoneyUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Money3" type="Button" parent="MoneyUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="Money4" type="Button" parent="MoneyUpgrades"]
+offset_left = 120.0
+offset_top = 395.0
+offset_right = 204.0
+offset_bottom = 484.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "4"
+
+[node name="Money5" type="Button" parent="MoneyUpgrades"]
+offset_left = 120.0
+offset_top = 492.5
+offset_right = 204.0
+offset_bottom = 581.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "5"
+
+[node name="Money6" type="Button" parent="MoneyUpgrades"]
+offset_left = 120.0
+offset_top = 590.25
+offset_right = 204.0
+offset_bottom = 679.25
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "6"
+
+[node name="TowerUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(630, 157)
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="TowerUpgrades"]
+position = Vector2(206.25, 91.25)
+scale = Vector2(2, 2)
+texture = ExtResource("4_h3u4o")
+
+[node name="Tower1" type="Button" parent="TowerUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Tower2" type="Button" parent="TowerUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Tower3" type="Button" parent="TowerUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="Tower4" type="Button" parent="TowerUpgrades"]
+offset_left = 120.0
+offset_top = 395.0
+offset_right = 204.0
+offset_bottom = 484.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "4"
+
+[node name="Tower5" type="Button" parent="TowerUpgrades"]
+offset_left = 120.0
+offset_top = 492.5
+offset_right = 204.0
+offset_bottom = 581.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "5"
+
+[node name="Tower6" type="Button" parent="TowerUpgrades"]
+offset_left = 120.0
+offset_top = 590.25
+offset_right = 204.0
+offset_bottom = 679.25
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "6"
+
+[node name="PowerUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(771, 157)
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="PowerUpgrades"]
+position = Vector2(160, 41.25)
+texture = ExtResource("5_mgvak")
+
+[node name="Power1" type="Button" parent="PowerUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Power2" type="Button" parent="PowerUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Power3" type="Button" parent="PowerUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="Power4" type="Button" parent="PowerUpgrades"]
+offset_left = 120.0
+offset_top = 395.0
+offset_right = 204.0
+offset_bottom = 484.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "4"
+
+[node name="Power5" type="Button" parent="PowerUpgrades"]
+offset_left = 120.0
+offset_top = 492.5
+offset_right = 204.0
+offset_bottom = 581.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "5"
+
+[node name="Power6" type="Button" parent="PowerUpgrades"]
+offset_left = 120.0
+offset_top = 590.25
+offset_right = 204.0
+offset_bottom = 679.25
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "6"
+
+[node name="BasicUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(185, 179)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicUpgrades"]
+position = Vector2(151.667, 15)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("7_bswxh")
+
+[node name="Basic1" type="Button" parent="BasicUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Basic2" type="Button" parent="BasicUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Basic3" type="Button" parent="BasicUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="SwarmUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(185, 465)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="SwarmUpgrades"]
+position = Vector2(146.667, 35)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_bswxh")
+
+[node name="Swarm1" type="Button" parent="SwarmUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Swarm2" type="Button" parent="SwarmUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Swarm3" type="Button" parent="SwarmUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="FlightUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(348, 465)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="FlightUpgrades"]
+position = Vector2(171.667, 5.00002)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("9_cvf5k")
+
+[node name="Flight1" type="Button" parent="FlightUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Flight2" type="Button" parent="FlightUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Flight3" type="Button" parent="FlightUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="MiniUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(348, 179)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="MiniUpgrades"]
+position = Vector2(155, 18.3333)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("10_gludi")
+
+[node name="Mini1" type="Button" parent="MiniUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Mini2" type="Button" parent="MiniUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Mini3" type="Button" parent="MiniUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="MegaUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(497, 465)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="MegaUpgrades"]
+position = Vector2(156.667, 6.66665)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("11_tns61")
+
+[node name="Mega1" type="Button" parent="MegaUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Mega2" type="Button" parent="MegaUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Mega3" type="Button" parent="MegaUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[node name="ArcherUpgrades" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(497, 179)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="ArcherUpgrades"]
+position = Vector2(148.333, 15)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("12_rc40j")
+
+[node name="Archer1" type="Button" parent="ArcherUpgrades"]
+offset_left = 117.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "1"
+
+[node name="Archer2" type="Button" parent="ArcherUpgrades"]
+offset_left = 118.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "2"
+
+[node name="Archer3" type="Button" parent="ArcherUpgrades"]
+offset_left = 118.75
+offset_top = 297.5
+offset_right = 202.75
+offset_bottom = 386.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "3"
+
+[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Reset" to="." method="_on_reset_pressed"]
+[connection signal="mouse_entered" from="MoneyUpgrades/Money1" to="." method="_on_money_1_mouse_entered"]
+[connection signal="pressed" from="MoneyUpgrades/Money1" to="." method="_on_money_1_pressed"]
+[connection signal="mouse_entered" from="MoneyUpgrades/Money2" to="." method="_on_money_2_mouse_entered"]
+[connection signal="pressed" from="MoneyUpgrades/Money2" to="." method="_on_money_2_pressed"]
+[connection signal="mouse_entered" from="MoneyUpgrades/Money3" to="." method="_on_money_3_mouse_entered"]
+[connection signal="pressed" from="MoneyUpgrades/Money3" to="." method="_on_money_3_pressed"]
+[connection signal="mouse_entered" from="MoneyUpgrades/Money4" to="." method="_on_money_4_mouse_entered"]
+[connection signal="pressed" from="MoneyUpgrades/Money4" to="." method="_on_money_4_pressed"]
+[connection signal="mouse_entered" from="MoneyUpgrades/Money5" to="." method="_on_money_5_mouse_entered"]
+[connection signal="pressed" from="MoneyUpgrades/Money5" to="." method="_on_money_5_pressed"]
+[connection signal="mouse_entered" from="MoneyUpgrades/Money6" to="." method="_on_money_6_mouse_entered"]
+[connection signal="pressed" from="MoneyUpgrades/Money6" to="." method="_on_money_6_pressed"]
+[connection signal="mouse_entered" from="TowerUpgrades/Tower1" to="." method="_on_tower_1_mouse_entered"]
+[connection signal="pressed" from="TowerUpgrades/Tower1" to="." method="_on_tower_1_pressed"]
+[connection signal="mouse_entered" from="TowerUpgrades/Tower2" to="." method="_on_tower_2_mouse_entered"]
+[connection signal="pressed" from="TowerUpgrades/Tower2" to="." method="_on_tower_2_pressed"]
+[connection signal="mouse_entered" from="TowerUpgrades/Tower3" to="." method="_on_tower_3_mouse_entered"]
+[connection signal="pressed" from="TowerUpgrades/Tower3" to="." method="_on_tower_3_pressed"]
+[connection signal="mouse_entered" from="TowerUpgrades/Tower4" to="." method="_on_tower_4_mouse_entered"]
+[connection signal="pressed" from="TowerUpgrades/Tower4" to="." method="_on_tower_4_pressed"]
+[connection signal="mouse_entered" from="TowerUpgrades/Tower5" to="." method="_on_tower_5_mouse_entered"]
+[connection signal="pressed" from="TowerUpgrades/Tower5" to="." method="_on_tower_5_pressed"]
+[connection signal="mouse_entered" from="TowerUpgrades/Tower6" to="." method="_on_tower_6_mouse_entered"]
+[connection signal="pressed" from="TowerUpgrades/Tower6" to="." method="_on_tower_6_pressed"]
+[connection signal="mouse_entered" from="PowerUpgrades/Power1" to="." method="_on_power_1_mouse_entered"]
+[connection signal="pressed" from="PowerUpgrades/Power1" to="." method="_on_power_1_pressed"]
+[connection signal="mouse_entered" from="PowerUpgrades/Power2" to="." method="_on_power_2_mouse_entered"]
+[connection signal="pressed" from="PowerUpgrades/Power2" to="." method="_on_power_2_pressed"]
+[connection signal="mouse_entered" from="PowerUpgrades/Power3" to="." method="_on_power_3_mouse_entered"]
+[connection signal="pressed" from="PowerUpgrades/Power3" to="." method="_on_power_3_pressed"]
+[connection signal="mouse_entered" from="PowerUpgrades/Power4" to="." method="_on_power_4_mouse_entered"]
+[connection signal="pressed" from="PowerUpgrades/Power4" to="." method="_on_power_4_pressed"]
+[connection signal="mouse_entered" from="PowerUpgrades/Power5" to="." method="_on_power_5_mouse_entered"]
+[connection signal="pressed" from="PowerUpgrades/Power5" to="." method="_on_power_5_pressed"]
+[connection signal="mouse_entered" from="PowerUpgrades/Power6" to="." method="_on_power_6_mouse_entered"]
+[connection signal="pressed" from="PowerUpgrades/Power6" to="." method="_on_power_6_pressed"]
+[connection signal="mouse_entered" from="BasicUpgrades/Basic1" to="." method="_on_basic_1_mouse_entered"]
+[connection signal="pressed" from="BasicUpgrades/Basic1" to="." method="_on_basic_1_pressed"]
+[connection signal="mouse_entered" from="BasicUpgrades/Basic2" to="." method="_on_basic_2_mouse_entered"]
+[connection signal="pressed" from="BasicUpgrades/Basic2" to="." method="_on_basic_2_pressed"]
+[connection signal="mouse_entered" from="BasicUpgrades/Basic3" to="." method="_on_basic_3_mouse_entered"]
+[connection signal="pressed" from="BasicUpgrades/Basic3" to="." method="_on_basic_3_pressed"]
+[connection signal="mouse_entered" from="SwarmUpgrades/Swarm1" to="." method="_on_swarm_1_mouse_entered"]
+[connection signal="pressed" from="SwarmUpgrades/Swarm1" to="." method="_on_swarm_1_pressed"]
+[connection signal="mouse_entered" from="SwarmUpgrades/Swarm2" to="." method="_on_swarm_2_mouse_entered"]
+[connection signal="pressed" from="SwarmUpgrades/Swarm2" to="." method="_on_swarm_2_pressed"]
+[connection signal="mouse_entered" from="SwarmUpgrades/Swarm3" to="." method="_on_swarm_3_mouse_entered"]
+[connection signal="pressed" from="SwarmUpgrades/Swarm3" to="." method="_on_swarm_3_pressed"]
+[connection signal="mouse_entered" from="FlightUpgrades/Flight1" to="." method="_on_flight_1_mouse_entered"]
+[connection signal="pressed" from="FlightUpgrades/Flight1" to="." method="_on_flight_1_pressed"]
+[connection signal="mouse_entered" from="FlightUpgrades/Flight2" to="." method="_on_flight_2_mouse_entered"]
+[connection signal="pressed" from="FlightUpgrades/Flight2" to="." method="_on_flight_2_pressed"]
+[connection signal="mouse_entered" from="FlightUpgrades/Flight3" to="." method="_on_flight_3_mouse_entered"]
+[connection signal="pressed" from="FlightUpgrades/Flight3" to="." method="_on_flight_3_pressed"]
+[connection signal="mouse_entered" from="MiniUpgrades/Mini1" to="." method="_on_mini_1_mouse_entered"]
+[connection signal="pressed" from="MiniUpgrades/Mini1" to="." method="_on_mini_1_pressed"]
+[connection signal="mouse_entered" from="MiniUpgrades/Mini2" to="." method="_on_mini_2_mouse_entered"]
+[connection signal="pressed" from="MiniUpgrades/Mini2" to="." method="_on_mini_2_pressed"]
+[connection signal="mouse_entered" from="MiniUpgrades/Mini3" to="." method="_on_mini_3_mouse_entered"]
+[connection signal="pressed" from="MiniUpgrades/Mini3" to="." method="_on_mini_3_pressed"]
+[connection signal="mouse_entered" from="MegaUpgrades/Mega1" to="." method="_on_mega_1_mouse_entered"]
+[connection signal="pressed" from="MegaUpgrades/Mega1" to="." method="_on_mega_1_pressed"]
+[connection signal="mouse_entered" from="MegaUpgrades/Mega2" to="." method="_on_mega_2_mouse_entered"]
+[connection signal="pressed" from="MegaUpgrades/Mega2" to="." method="_on_mega_2_pressed"]
+[connection signal="mouse_entered" from="MegaUpgrades/Mega3" to="." method="_on_mega_3_mouse_entered"]
+[connection signal="pressed" from="MegaUpgrades/Mega3" to="." method="_on_mega_3_pressed"]
+[connection signal="mouse_entered" from="ArcherUpgrades/Archer1" to="." method="_on_archer_1_mouse_entered"]
+[connection signal="pressed" from="ArcherUpgrades/Archer1" to="." method="_on_archer_1_pressed"]
+[connection signal="mouse_entered" from="ArcherUpgrades/Archer2" to="." method="_on_archer_2_mouse_entered"]
+[connection signal="pressed" from="ArcherUpgrades/Archer2" to="." method="_on_archer_2_pressed"]
+[connection signal="mouse_entered" from="ArcherUpgrades/Archer3" to="." method="_on_archer_3_mouse_entered"]
+[connection signal="pressed" from="ArcherUpgrades/Archer3" to="." method="_on_archer_3_pressed"]

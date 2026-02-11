@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bac22i03qut0"]
+
+[ext_resource type="Script" uid="uid://bk2xc3gyrdhh1" path="res://Levels/story.gd" id="1_4by8h"]
+[ext_resource type="Texture2D" uid="uid://bf8wadk7bhbh5" path="res://art/story.png" id="2_ys08f"]
+
+[node name="Story" type="Node2D"]
+script = ExtResource("1_4by8h")
+
+[node name="Story1" type="Sprite2D" parent="."]
+position = Vector2(640.5, 359.5)
+scale = Vector2(1.00391, 1.00694)
+texture = ExtResource("2_ys08f")
+
+[node name="Next" type="Button" parent="."]
+offset_left = 1072.0
+offset_top = 561.0
+offset_right = 1275.0
+offset_bottom = 621.0
+theme_override_font_sizes/font_size = 50
+text = "Next"
+
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://da1un23jmg3o"]
+
+[ext_resource type="Script" uid="uid://doa6rs3ht5xss" path="res://Towers/plasma.gd" id="1_kxtp4"]
+[ext_resource type="Texture2D" uid="uid://cnidg4e6lumn3" path="res://art/plasma.png" id="2_kxtp4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k0rgl"]
+radius = 28.0713
+
+[node name="Plasma" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_kxtp4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, 16)
+texture = ExtResource("2_kxtp4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_k0rgl")
+
+[node name="Kill" type="Timer" parent="."]
+wait_time = 0.7
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Kill" to="." method="_on_kill_timeout"]

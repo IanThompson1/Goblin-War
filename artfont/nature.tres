@@ -1,0 +1,6 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://cp0yuqddalcao"]
+
+[ext_resource type="FontFile" uid="uid://bjv0sttun8pf5" path="res://artfont/Sound Of Nature.ttf" id="1_8qk0e"]
+
+[resource]
+base_font = ExtResource("1_8qk0e")

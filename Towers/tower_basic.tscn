@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://74ofb1itxoii"]
+
+[ext_resource type="Texture2D" uid="uid://dmw2nfveh2qvc" path="res://art/Towers/tower-basic.png" id="1_k865t"]
+[ext_resource type="Script" uid="uid://78rrv43iijvc" path="res://Towers/tower_basic.gd" id="1_tqq07"]
+[ext_resource type="Texture2D" uid="uid://yy3piaucvd20" path="res://art/Towers/tower-range.png" id="3_yyox3"]
+[ext_resource type="Texture2D" uid="uid://dg0uvtof5janh" path="res://art/health_bar_empty.png" id="4_12sh7"]
+[ext_resource type="Texture2D" uid="uid://c084fvgg2qsys" path="res://art/health_bar_full.png" id="5_12sh7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tqq07"]
+size = Vector2(52.75, 52.75)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4huxk"]
+radius = 131.061
+
+[node name="TowerBasic" type="StaticBody2D" groups=["tower"]]
+z_index = -1
+collision_mask = 2
+script = ExtResource("1_tqq07")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(24, 25)
+texture = ExtResource("1_k865t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.375, 0.375)
+shape = SubResource("RectangleShape2D_tqq07")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("3_yyox3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_4huxk")
+
+[node name="Shoot" type="Timer" parent="."]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+offset_left = -41.0
+offset_top = -68.0
+offset_right = 59.0
+offset_bottom = 32.0
+scale = Vector2(0.8, 0.8)
+value = 100.0
+texture_under = ExtResource("4_12sh7")
+texture_progress = ExtResource("5_12sh7")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -3.0
+offset_top = -29.0
+offset_right = 37.0
+offset_bottom = -6.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Shoot" to="." method="_on_shoot_timeout"]

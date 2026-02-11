@@ -1,0 +1,478 @@
+[gd_scene load_steps=6 format=3 uid="uid://dj4l28y5uv6fn"]
+
+[ext_resource type="Script" uid="uid://dh6v4yg5cdwgs" path="res://world_map.gd" id="1_r63r8"]
+[ext_resource type="Texture2D" uid="uid://cnuogcotbmhyt" path="res://art/Background.png" id="2_deu6t"]
+[ext_resource type="Texture2D" uid="uid://b3r4ctg6y17nk" path="res://art/level_sign1.png" id="3_vv781"]
+[ext_resource type="Texture2D" uid="uid://1nymq5xb6ywm" path="res://art/unstar.png" id="4_idl5h"]
+[ext_resource type="Texture2D" uid="uid://10dncwx08k3t" path="res://art/pause.png" id="5_idl5h"]
+
+[node name="WorldMap" type="Node2D"]
+script = ExtResource("1_r63r8")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640.5, 359.5)
+scale = Vector2(1.00859, 1.0125)
+texture = ExtResource("2_deu6t")
+
+[node name="Upgrades" type="Button" parent="."]
+process_mode = 3
+offset_left = 1043.0
+offset_top = 607.0
+offset_right = 1275.0
+offset_bottom = 716.0
+theme_override_font_sizes/font_size = 60
+text = "UPGRADES"
+
+[node name="Back" type="Button" parent="."]
+process_mode = 3
+offset_left = 1134.0
+offset_top = 4.0
+offset_right = 1275.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 44
+text = "EXIT(X)"
+
+[node name="level1" type="TextureButton" parent="."]
+offset_left = 104.0
+offset_top = 376.0
+offset_right = 173.0
+offset_bottom = 460.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level1"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level1"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level1"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level1"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level2" type="TextureButton" parent="."]
+offset_left = 170.0
+offset_top = 285.0
+offset_right = 239.0
+offset_bottom = 369.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level2"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level2"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level2"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level2"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level3" type="TextureButton" parent="."]
+offset_left = 275.0
+offset_top = 355.0
+offset_right = 344.0
+offset_bottom = 439.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level3"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level3"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level3"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level3"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level4" type="TextureButton" parent="."]
+offset_left = 395.0
+offset_top = 301.0
+offset_right = 464.0
+offset_bottom = 385.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level4"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level4"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level4"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level4"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level5" type="TextureButton" parent="."]
+offset_left = 479.0
+offset_top = 392.0
+offset_right = 548.0
+offset_bottom = 476.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level5"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level5"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level5"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level5"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level6" type="TextureButton" parent="."]
+offset_left = 601.0
+offset_top = 328.0
+offset_right = 670.0
+offset_bottom = 412.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level6"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level6"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level6"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level6"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level7" type="TextureButton" parent="."]
+offset_left = 749.0
+offset_top = 416.0
+offset_right = 818.0
+offset_bottom = 500.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level7"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level7"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level7"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level7"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level8" type="TextureButton" parent="."]
+offset_left = 842.0
+offset_top = 327.0
+offset_right = 911.0
+offset_bottom = 411.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level8"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level8"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level8"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level8"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level9" type="TextureButton" parent="."]
+offset_left = 980.0
+offset_top = 375.0
+offset_right = 1049.0
+offset_bottom = 459.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level9"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level9"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level9"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level9"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level10" type="TextureButton" parent="."]
+offset_left = 1062.0
+offset_top = 280.0
+offset_right = 1131.0
+offset_bottom = 364.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="star1" type="Sprite2D" parent="level10"]
+position = Vector2(13, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star2" type="Sprite2D" parent="level10"]
+position = Vector2(34, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="star3" type="Sprite2D" parent="level10"]
+position = Vector2(55, 29)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_idl5h")
+
+[node name="Label" type="Label" parent="level10"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -4.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LEVEL 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tutorial" type="TextureButton" parent="."]
+offset_left = 16.0
+offset_top = 314.0
+offset_right = 85.0
+offset_bottom = 398.0
+texture_normal = ExtResource("3_vv781")
+texture_pressed = ExtResource("3_vv781")
+texture_hover = ExtResource("3_vv781")
+texture_focused = ExtResource("3_vv781")
+
+[node name="Label" type="Label" parent="Tutorial"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "TUTORIAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelInfo" type="Sprite2D" parent="."]
+process_mode = 3
+visible = false
+position = Vector2(623.75, 345)
+scale = Vector2(1.27168, 1)
+texture = ExtResource("5_idl5h")
+
+[node name="Close" type="Button" parent="LevelInfo"]
+auto_translate_mode = 2
+offset_left = 24.1474
+offset_top = -186.761
+offset_right = 166.147
+offset_bottom = -103.761
+theme_override_font_sizes/font_size = 35
+text = "Close"
+
+[node name="Challenge" type="Button" parent="LevelInfo"]
+auto_translate_mode = 2
+offset_left = 19.8556
+offset_top = 91.0
+offset_right = 153.856
+offset_bottom = 174.0
+theme_override_font_sizes/font_size = 35
+text = "Challenge"
+
+[node name="Play" type="Button" parent="LevelInfo"]
+auto_translate_mode = 2
+offset_left = -101.244
+offset_top = 91.0
+offset_right = 0.756378
+offset_bottom = 174.0
+theme_override_font_sizes/font_size = 35
+text = "Normal"
+
+[node name="Label" type="Label" parent="LevelInfo"]
+auto_translate_mode = 2
+offset_left = -172.0
+offset_top = -81.0
+offset_right = 200.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "LEVEL10"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="pressed" from="Upgrades" to="." method="_on_upgrades_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="level1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="level4" to="." method="_on_level_4_pressed"]
+[connection signal="pressed" from="level5" to="." method="_on_level_5_pressed"]
+[connection signal="pressed" from="level6" to="." method="_on_level_6_pressed"]
+[connection signal="pressed" from="level7" to="." method="_on_level_7_pressed"]
+[connection signal="pressed" from="level8" to="." method="_on_level_8_pressed"]
+[connection signal="pressed" from="level9" to="." method="_on_level_9_pressed"]
+[connection signal="pressed" from="level10" to="." method="_on_level_10_pressed"]
+[connection signal="pressed" from="Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="LevelInfo/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="LevelInfo/Challenge" to="." method="_on_challenge_pressed"]
+[connection signal="pressed" from="LevelInfo/Play" to="." method="_on_play_pressed"]

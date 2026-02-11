@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dk2a4gy3gqdia"]
+
+[ext_resource type="Script" uid="uid://d4et3q6ncclxr" path="res://Levels/end.gd" id="1_kalj3"]
+[ext_resource type="Texture2D" uid="uid://fl4oc0h4vvuv" path="res://art/storyend.png" id="2_kalj3"]
+
+[node name="End" type="Node2D"]
+script = ExtResource("1_kalj3")
+
+[node name="Story" type="Sprite2D" parent="."]
+position = Vector2(640.5, 359.5)
+scale = Vector2(1.00391, 1.00694)
+texture = ExtResource("2_kalj3")
+
+[node name="Next" type="Button" parent="."]
+process_mode = 3
+offset_left = 1075.0
+offset_top = 536.0
+offset_right = 1278.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 50
+text = "Next"
+
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
